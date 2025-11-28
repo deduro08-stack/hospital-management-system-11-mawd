@@ -1,0 +1,591 @@
+/* style.css */
+
+/* ███ GENERAL STYLES & VARIABLES ███ */
+:root {
+    --primary-color: #007bff; /* Blue */
+    --primary-dark-mode: #1abc9c; /* Teal for dark mode */
+    --secondary-color: #6c757d; /* Gray */
+    --accent-color: #28a745; /* Green for success/confirm */
+    --danger-color: #dc3545; /* Red for danger/cancel */
+    --warning-color: #ffc107; /* Yellow for pending */
+
+    --background-color-light: #f4f6f9; /* Light gray background */
+    --surface-color-light: #ffffff; /* White cards/boxes */
+    --text-color-light: #344767; /* Dark text */
+    --text-light-muted: #6c757d; /* Muted text */
+    --border-color-light: #e0e0e0;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    --sidebar-bg-light: #2c3e50; /* Dark blue sidebar */
+    --sidebar-text-light: #ecf0f1;
+    --sidebar-hover-light: #34495e;
+}
+
+/* DARK MODE VARIABLES */
+.dark-mode {
+    --primary-color: var(--primary-dark-mode);
+    --background-color-light: #1a202c; /* Dark background */
+    --surface-color-light: #2d3748; /* Darker cards/boxes */
+    --text-color-light: #edf2f7; /* Light text */
+    --text-light-muted: #a0aec0;
+    --border-color-light: #4a5568;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    --sidebar-bg-light: #1a202c; /* Even darker sidebar */
+    --sidebar-text-light: #edf2f7;
+    --sidebar-hover-light: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+body {
+    transition: background-color 0.3s, color 0.3s;
+    background-color: var(--background-color-light);
+    color: var(--text-color-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* Global styles for dark mode elements */
+.dark-mode .box,
+.dark-mode .dashboard,
+.dark-mode .doctor-card,
+.dark-mode .profile-card,
+.dark-mode .info-card,
+.dark-mode #appointment-list li {
+    background-color: var(--surface-color-light);
+    box-shadow: var(--shadow-light);
+    border-color: var(--border-color-light);
+}
+
+.dark-mode .input,
+.dark-mode select {
+    background-color: var(--background-color-light);
+    color: var(--text-color-light);
+    border: 1px solid var(--border-color-light);
+}
+
+.dark-mode .input::placeholder,
+.dark-mode select option {
+    color: var(--text-light-muted);
+}
+
+.dark-mode .sidebar {
+    background-color: var(--sidebar-bg-light);
+    color: var(--sidebar-text-light);
+    box-shadow: var(--shadow-light);
+}
+
+.dark-mode .header-bar {
+    background-color: var(--surface-color-light);
+    border-bottom: 1px solid var(--border-color-light);
+    color: var(--text-color-light);
+}
+.dark-mode .header-bar .user-info {
+    color: var(--text-light-muted);
+}
+.dark-mode .sidebar li:hover {
+    background-color: var(--sidebar-hover-light);
+}
+.dark-mode .sidebar li.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+.dark-mode .sidebar li.active i {
+    color: white;
+}
+
+
+/* ███ CONTAINER & LAYOUT ███ */
+.container {
+    width: 100%;
+    max-width: 1300px; /* Slightly wider dashboard */
+    padding: 20px;
+}
+
+/* Auth Box Styles (Centered) */
+#auth-box {
+    width: 100%;
+    max-width: 420px;
+    margin: 50px auto;
+    background-color: var(--surface-color-light);
+    box-shadow: var(--shadow-light);
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+/* Dashboard Layout (Sidebar + Content) */
+#dashboard {
+    display: flex;
+    min-height: 90vh;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    background-color: var(--surface-color-light); /* Base for main content area */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: var(--sidebar-bg-light);
+    color: var(--sidebar-text-light);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+.sidebar-header {
+    padding: 0 20px 20px 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .logo {
+    font-size: 2em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar .logo i {
+    font-size: 1.2em;
+    color: var(--primary-color); /* Primary color for logo icon */
+}
+
+.sidebar ul {
+    list-style: none;
+    flex-grow: 1; /* Allow ul to take available space */
+}
+
+.sidebar li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    border-radius: 8px; /* Slightly rounded corners */
+    transition: background-color 0.2s, color 0.2s, transform 0.1s;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--sidebar-text-light); /* Explicit text color */
+}
+
+.sidebar li:hover {
+    background-color: var(--sidebar-hover-light);
+}
+
+.sidebar li.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.sidebar li i {
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.7); /* Muted icon color */
+    transition: color 0.2s;
+}
+
+.sidebar li.active i {
+    color: white;
+}
+
+.sidebar .logout-btn {
+    margin-top: auto; /* Push logout to the bottom */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+.sidebar .logout-btn:hover {
+    background-color: var(--danger-color);
+}
+
+
+/* Main Content Area */
+.main-content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-color-light); /* Background for content area */
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: var(--surface-color-light);
+    border-bottom: 1px solid var(--border-color-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header-title {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1em;
+    color: var(--text-light-muted);
+}
+.user-info i {
+    font-size: 1.3em;
+    cursor: pointer;
+    color: var(--secondary-color);
+}
+.user-info i:hover {
+    color: var(--primary-color);
+}
+
+
+.content {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto; /* Enable scrolling for content if needed */
+}
+
+.page {
+    animation: fade-in 0.5s ease-out;
+    background-color: var(--surface-color-light); /* Page content itself */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+.page h2 {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+.page p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: var(--text-light-muted);
+}
+
+
+/* ███ COMMON ELEMENTS ███ */
+.title {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+.input-group .icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-color);
+    font-size: 1em;
+}
+
+.input, select {
+    width: 100%;
+    padding: 12px 15px 12px 45px; /* Add padding for icon */
+    margin-bottom: 0; /* Managed by input-group */
+    border: 1px solid var(--border-color-light);
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+    color: var(--text-color-light);
+    background-color: var(--background-color-light); /* Input background */
+}
+
+.input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15); /* Softer shadow */
+}
+
+.input::placeholder {
+    color: var(--text-light-muted);
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    margin-top: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn.primary-btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.dark-mode .btn.primary-btn:hover {
+    background-color: var(--primary-dark-mode);
+}
+
+.btn.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    margin-top: 10px; /* Adjust margin for secondary buttons */
+}
+.btn.secondary-btn:hover {
+    background-color: #5a6268;
+}
+
+.btn.small-btn {
+    width: auto;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    box-shadow: none; /* No shadow for small buttons */
+}
+.btn.small-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.switch-text {
+    margin-top: 20px;
+    font-size: 0.95em;
+    color: var(--text-light-muted);
+}
+
+.switch-text a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ███ PRELOADER ███ */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.dark-mode #loader {
+    background-color: var(--background-color-light); /* Dark mode loader background */
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+.dark-mode .spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid var(--primary-color);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ███ THEME TOGGLE BUTTON ███ */
+#theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 45px; /* Fixed size */
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--surface-color-light);
+    color: var(--secondary-color);
+    font-size: 1.2em;
+    cursor: pointer;
+    z-index: 500;
+    box-shadow: var(--shadow-light);
+    transition: background-color 0.3s, color 0.3s, transform 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#theme-toggle:hover {
+    color: var(--primary-color);
+    transform: rotate(15deg);
+}
+
+.dark-mode #theme-toggle {
+    background-color: var(--surface-color-light);
+    color: var(--primary-dark-mode);
+}
+
+/* ███ PAGE SPECIFIC STYLES ███ */
+
+/* HOME PAGE */
+.info-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+.info-card {
+    background-color: var(--background-color-light); /* Lighter background than page */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color-light);
+    text-align: center;
+    transition: transform 0.2s;
+}
+.info-card:hover {
+    transform: translateY(-5px);
+}
+.dark-mode .info-card {
+    background-color: var(--background-color-light);
+}
+.info-card h3 {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.info-card h3 i {
+    font-size: 1.1em;
+}
+.info-card p {
+    color: var(--text-light-muted);
+    font-size: 0.95em;
+    margin-bottom: 20px;
+}
+
+
+/* DOCTORS PAGE */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.doctor-card {
+    background-color: var(--surface-color-light);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    border: 1px solid var(--border-color-light);
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-light);
+}
+
+.doctor-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid var(--primary-color);
+}
+
+.doctor-card h3 {
+    margin-bottom: 5px;
+    font-size: 1.3em;
+    color: var(--text-color-light);
+}
+
+.doctor-card p {
+    color: var(--secondary-color);
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+/* APPOINTMENT PAGE */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* MY APPOINTMENTS PAGE */
+#appointment-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#appointment-list li {
+    padding: 18px 25px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border-left: 6px solid var(--primary-color);
+    background-color: var(--surface-color-light);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.1s;
+}
+#appointment-list li:hover {
+    transform: translateY(-3px);
+}
+
+#appointment-list li div {
+    flex-grow: 1;
+    font-size: 0.95em;
+    color: var(--text-color-light);
+}
+#appointment-list li strong {
+    color: var(--primary-color);
+}
+
+.cancel-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border
+}

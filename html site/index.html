@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Loading Hospital System...</p>
+    </div>
+
+    <button id="theme-toggle" class="theme-toggle-btn">
+        <i class="fas fa-moon"></i> </button>
+
+    <div class="container">
+
+        <div id="auth-box" class="box fade-in">
+            <h2 id="auth-title" class="title">Sign In</h2>
+
+            <div id="sign-in-box">
+                <div class="input-group">
+                    <i class="fas fa-envelope icon"></i>
+                    <input id="si-email" class="input" type="email" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock icon"></i>
+                    <input id="si-password" class="input" type="password" placeholder="Password">
+                </div>
+                <button class="btn primary-btn" onclick="signIn()">Sign In</button>
+                <p class="switch-text">Don’t have an account? 
+                    <a href="#" onclick="toggleAuth('signup')">Sign Up</a>
+                </p>
+            </div>
+
+            <div id="sign-up-box" style="display:none;">
+                <div class="input-group">
+                    <i class="fas fa-user icon"></i>
+                    <input id="su-name" class="input" type="text" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope icon"></i>
+                    <input id="su-email" class="input" type="email" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock icon"></i>
+                    <input id="su-password" class="input" type="password" placeholder="Password">
+                </div>
+                <button class="btn primary-btn" onclick="signUp()">Sign Up</button>
+                <p class="switch-text">Already have an account? 
+                    <a href="#" onclick="toggleAuth('signin')">Sign In</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="dashboard" style="display:none;">
+
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3 class="logo"><i class="fas fa-clinic-medical"></i> HMS</h3>
+                </div>
+                <ul>
+                    <li onclick="openPage('home')" data-page="home">
+                        <i class="fas fa-home"></i> Home
+                    </li>
+                    <li onclick="openPage('profile')" data-page="profile">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </li>
+                    <li onclick="openPage('doctors')" data-page="doctors">
+                        <i class="fas fa-user-md"></i> Doctors
+                    </li>
+                    <li onclick="openPage('appointment')" data-page="appointment">
+                        <i class="fas fa-calendar-alt"></i> Book Appointment
+                    </li>
+                    <li onclick="openPage('myAppointments')" data-page="myAppointments">
+                        <i class="fas fa-notes-medical"></i> My Appointments
+                    </li>
+                    <li onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </li>
+                </ul>
+            </div>
+
+            <div class="main-content-area">
+                <div class="header-bar">
+                    <div class="header-title" id="current-page-title">Home</div>
+                    <div class="user-info">
+                        <span id="header-user-name"></span> 
+                        <i class="fas fa-bell"></i>
+                    </div>
+                </div>
+
+                <div class="content">
+
+                    <div id="home" class="page">
+                        <h2>Welcome, <span id="user-name"></span> 👋</h2>
+                        <p>Your health is our priority. Explore the features using the sidebar.</p>
+                        <div class="info-card-grid">
+                            <div class="info-card">
+                                <h3><i class="fas fa-calendar-check"></i> Book an Appointment</h3>
+                                <p>Find and schedule appointments with our expert doctors.</p>
+                                <button class="btn small-btn" onclick="openPage('appointment')">Book Now</button>
+                            </div>
+                            <div class="info-card">
+                                <h3><i class="fas fa-user-md"></i> Meet Our Doctors</h3>
+                                <p>View profiles of our specialists and their expertise.</p>
+                                <button class="btn small-btn" onclick="openPage('doctors')">View Doctors</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profile" class="page" style="display:none;">
+                        <h2>Your Profile</h2>
+                        <div class="profile-card">
+                            <p><b>Name:</b> <span id="p-name"></span></p>
+                            <p><b>Email:</b> <span id="p-email"></span></p>
+                            <button class="btn secondary-btn" onclick="showAlert('Edit Profile functionality coming soon!')">Edit Profile</button>
+                        </div>
+                    </div>
+
+                    <div id="doctors" class="page" style="display:none;">
+                        <h2>Our Specialists</h2>
+                        <div class="doctor-grid">
+
+                            <div class="doctor-card">
+                                <img src="https://i.imgur.com/8Km9tLL.png" alt="Dr. James">
+                                <h3>Dr. James</h3>
+                                <p>Cardiologist</p>
+                                <button class="btn small-btn" onclick="openPage('appointment'); document.getElementById('doctor').value='Dr. James - Cardiologist'">Book</button>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://i.imgur.com/8Km9tLL.png" alt="Dr. Anita">
+                                <h3>Dr. Anita</h3>
+                                <p>Orthopedic</p>
+                                <button class="btn small-btn" onclick="openPage('appointment'); document.getElementById('doctor').value='Dr. Anita - Orthopedic'">Book</button>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://i.imgur.com/8Km9tLL.png" alt="Dr. Kumar">
+                                <h3>Dr. Kumar</h3>
+                                <p>Neurologist</p>
+                                <button class="btn small-btn" onclick="openPage('appointment'); document.getElementById('doctor').value='Dr. Kumar - Neurologist'">Book</button>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://i.imgur.com/8Km9tLL.png" alt="Dr. Riya">
+                                <h3>Dr. Riya</h3>
+                                <p>Pediatrician</p>
+                                <button class="btn small-btn" onclick="openPage('appointment'); document.getElementById('doctor').value='Dr. Riya - Pediatrician'">Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="appointment" class="page" style="display:none;">
+                        <h2>Book New Appointment</h2>
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <i class="fas fa-user-md icon"></i>
+                                <select id="doctor" class="input">
+                                    <option value="">Select Doctor</option>
+                                    <option>Dr. James - Cardiologist</option>
+                                    <option>Dr. Anita - Orthopedic</option>
+                                    <option>Dr. Kumar - Neurologist</option>
+                                    <option>Dr. Riya - Pediatrician</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-calendar-alt icon"></i>
+                                <input id="date" class="input" type="date">
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-clock icon"></i>
+                                <input id="time" class="input" type="time">
+                            </div>
+                        </div>
+                        <button class="btn primary-btn" onclick="bookAppointment()">Book Appointment</button>
+                    </div>
+
+                    <div id="myAppointments" class="page" style="display:none;">
+                        <h2>Your Appointments</h2>
+                        <ul id="appointment-list">
+                            </ul>
+                    </div>
+
+                </div></div></div></div><script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script src="firebase-config.js"></script> 
+    <script src="app.js"></script> 
+</body>
+</html>
